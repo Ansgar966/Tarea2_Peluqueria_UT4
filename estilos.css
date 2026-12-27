@@ -3,11 +3,17 @@
     box-sizing: border-box;
 }
 
+/* Desplazamiento suave al pulsar los enlaces del menú */
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background-color: #f5f2ec;
     color: #333333;
+    line-height: 1.5;
 }
 
 header {
@@ -47,6 +53,13 @@ section {
     margin-bottom: 40px;
 }
 
+/* Línea verde junto a los títulos de cada apartado */
+section h2 {
+    color: #145c4b;
+    border-left: 5px solid #145c4b;
+    padding-left: 12px;
+}
+
 .boton,
 button {
     display: inline-block;
@@ -57,11 +70,20 @@ button {
     text-decoration: none;
     font-size: 16px;
     cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.3s;
 }
 
 .boton:hover,
 button:hover {
     background-color: #0d4034;
+}
+
+/* Contorno visible al navegar con el teclado */
+.boton:focus-visible,
+button:focus-visible {
+    outline: 3px solid #d9a441;
+    outline-offset: 2px;
 }
 
 .visor {
@@ -76,6 +98,7 @@ button:hover {
     height: 300px;
     object-fit: cover;
     border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .informacion {
@@ -98,12 +121,21 @@ button:hover {
     background-color: white;
     padding: 10px;
     border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* La tarjeta se eleva al pasar el ratón */
+.catalogo article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
 }
 
 .catalogo img {
     width: 100%;
     height: 140px;
     object-fit: cover;
+    border-radius: 6px;
 }
 
 .catalogo h3 {
